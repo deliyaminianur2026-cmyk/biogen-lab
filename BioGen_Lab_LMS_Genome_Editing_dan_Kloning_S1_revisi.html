@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BioGen Lab | Genome Editing & Kloning</title>
+<style>
+:root{--ink:#18352e;--muted:#61756d;--green:#176b55;--mint:#dff4e9;--lime:#c9ef75;--cream:#fffaf0;--gold:#f4b942;--coral:#ff806b;--line:#dce9df;--white:#fff;--shadow:0 14px 35px #18352e12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f8f3;color:var(--ink);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,a{font:inherit}a{color:var(--green);font-weight:650;text-decoration:none}a:hover{text-decoration:underline}
+.top{background:linear-gradient(115deg,#123f34,#18775b 60%,#8abf67);color:white;padding:16px max(22px,calc((100% - 1240px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0;z-index:20;box-shadow:0 4px 20px #123f3420}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.3px}.logo{background:#ffffff20;border:1px solid #ffffff55;border-radius:13px;padding:7px 10px;font-size:22px}
+.top small{opacity:.8}.top button{border:1px solid #ffffff80;color:white;background:#ffffff18;border-radius:99px;padding:8px 13px;cursor:pointer}
+.shell{max-width:1240px;margin:auto;padding:22px;display:grid;grid-template-columns:250px 1fr;gap:22px}
+.side{position:sticky;top:88px;align-self:start;background:white;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow);max-height:calc(100vh - 110px);overflow:auto}
+.side h3{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin:7px 10px 10px}
+.nav{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:transparent;padding:11px 12px;border-radius:12px;color:#36564b;cursor:pointer;margin:2px 0;font-weight:650}
+.nav:hover,.nav.active{background:var(--mint);color:var(--green)}.nav span{width:23px;text-align:center}
+.progress{background:#edf3ee;border-radius:20px;height:8px;overflow:hidden;margin:12px 8px 5px}.progress i{display:block;background:var(--green);height:100%;width:0;transition:.3s}
+main{min-width:0}.hero{background:linear-gradient(125deg,#e2f5e9,#fff4d9);border:1px solid #d7ebd9;border-radius:26px;padding:30px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"🧬";position:absolute;right:30px;top:8px;font-size:112px;opacity:.13;transform:rotate(15deg)}
+.kicker{font-size:12px;letter-spacing:1.5px;font-weight:800;color:var(--green);text-transform:uppercase}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.12;margin:9px 0 12px;max-width:700px;letter-spacing:-1.2px}
+.hero p{max-width:680px;color:#49675b;font-size:16px}.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.pill{background:white;border:1px solid #d6e8d9;padding:6px 11px;border-radius:99px;font-size:12px;font-weight:750;color:#35614f}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.btn{border:0;border-radius:12px;padding:11px 16px;background:var(--green);color:white;font-weight:750;cursor:pointer;box-shadow:0 5px 14px #176b5520}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn.alt{background:white;color:var(--green);border:1px solid #cde2d3;box-shadow:none}.btn.gold{background:#f3bd4f;color:#4c3710}.btn:disabled{opacity:.45;cursor:not-allowed}
+.page{display:none;animation:fade .25s}.page.active{display:block}@keyframes fade{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+.sectionhead{margin:26px 0 14px}.sectionhead h2{font-size:25px;letter-spacing:-.5px;margin:0}.sectionhead p{margin:4px 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:white;border:1px solid var(--line);border-radius:19px;padding:19px;box-shadow:var(--shadow)}.card h3{margin:4px 0 7px;font-size:17px}.card p{color:#536d62;margin:6px 0}.iconbox{width:42px;height:42px;border-radius:13px;background:var(--mint);display:grid;place-items:center;font-size:21px}
+.stat{font-size:28px;font-weight:850;color:var(--green)}.muted{color:var(--muted)}.tag{display:inline-block;background:#fff2d2;color:#805d13;border-radius:7px;padding:3px 8px;font-size:11px;font-weight:800}
+.callout{background:#fff7df;border-left:4px solid var(--gold);padding:14px 16px;border-radius:0 12px 12px 0;margin:14px 0;color:#604b20}
+.greenbox{background:#e9f7ed;border:1px solid #d4ead9;padding:15px;border-radius:14px;margin:12px 0}
+details{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px 16px;margin:9px 0}summary{font-weight:750;cursor:pointer;color:#285343}
+table{border-collapse:collapse;width:100%;background:white;border-radius:14px;overflow:hidden;margin:12px 0;font-size:14px}th{background:#e3f3e8;text-align:left;color:#214c3d}td,th{padding:11px;border-bottom:1px solid var(--line);vertical-align:top}
+.linklist{display:grid;gap:10px}.resource{display:flex;align-items:center;gap:13px;border:1px solid var(--line);padding:12px;border-radius:14px;background:#fff}.resource .emoji{font-size:25px}.resource div{flex:1}.resource small{display:block;color:var(--muted)}
+.qrgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.qr{background:white;border:1px solid var(--line);border-radius:16px;padding:13px;text-align:center}.qr img{width:118px;height:118px;max-width:100%;image-rendering:auto}.qr b{display:block;font-size:13px;margin-top:6px}
+.question{background:white;border:1px solid var(--line);border-radius:17px;padding:18px;margin:14px 0}.question h3{font-size:16px;margin:0 0 10px}.option{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:11px;margin:8px 0;cursor:pointer}.option:hover{background:#f1f8f2}.option input{margin-right:9px;accent-color:var(--green)}.feedback{padding:11px;border-radius:10px;margin-top:10px;display:none}.feedback.show{display:block}.correct{background:#e5f6e9;color:#205a36}.wrong{background:#fff0e9;color:#8a422d}
+textarea,input[type=text]{width:100%;border:1px solid #cbded0;border-radius:11px;padding:11px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:110px;resize:vertical}
+.rubric{font-size:13px}.footer{color:#71857a;text-align:center;padding:28px;font-size:12px}
+@media(max-width:850px){.shell{grid-template-columns:1fr;padding:12px}.side{position:relative;top:auto;max-height:none;display:flex;overflow:auto;gap:4px;padding:8px}.side h3,.progress,.side .sidefoot{display:none}.nav{white-space:nowrap;width:auto;padding:9px}.top{position:relative;padding:12px 16px}.grid.three{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid,.grid.three,.qrgrid{grid-template-columns:1fr}.hero{padding:22px}.hero:after{font-size:65px;right:5px}.top small{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><span class="logo">🧬</span><div>BioGen Lab<br><small>Digital Learning Space · Pendidikan Biologi</small></div></div><div><small>MODUL PERKULIAHAN · S1</small> <button onclick="window.print()">Cetak / Simpan PDF ↗</button></div></header>
+<div class="shell">
+<aside class="side">
+<h3>Ruang belajar</h3>
+<button class="nav active" data-page="home"><span>⌂</span> Beranda</button>
+<button class="nav" data-page="course"><span>🎯</span> Capaian & RPS</button>
+<button class="nav" data-page="genome"><span>🧬</span> Modul 1 · CRISPR</button>
+<button class="nav" data-page="health"><span>🩺</span> Modul 2 · Kesehatan</button>
+<button class="nav" data-page="cloning"><span>🐑</span> Modul 3 · SCNT & Dolly</button>
+<button class="nav" data-page="ethics"><span>⚖️</span> Modul 4 · Etika</button>
+<button class="nav" data-page="resources"><span>🔗</span> Sumber & QR</button>
+<button class="nav" data-page="worksheet"><span>🧪</span> LKPD / Proyek</button>
+<button class="nav" data-page="quiz"><span>🧠</span> Evaluasi HOTS</button>
+<button class="nav" data-page="rubric"><span>📊</span> Rubrik Penilaian</button>
+<h3 style="margin-top:18px">Kemajuan belajar</h3><div class="progress"><i id="progressbar"></i></div><small id="progresslabel" style="padding-left:8px;color:#71857a">0 dari 8 bagian</small>
+<div class="sidefoot" style="font-size:11px;color:#84968d;padding:18px 8px 0">Belajar berbasis bukti, berpikir kritis, dan bertanggung jawab.</div>
+</aside>
+<main>
+<section id="home" class="page active">
+<div class="hero"><div class="kicker">Bioteknologi Modern · Materi Perkuliahan</div><h1>Mengenal Genome Editing & Kloning Hewan</h1><p>Belajar memahami cara kerja CRISPR-Cas9 dan proses kloning hewan melalui contoh yang dekat dengan perkembangan biologi saat ini. Materi disusun bertahap, dilengkapi ilustrasi konsep, video, aktivitas kelompok, dan soal berpikir tingkat tinggi.</p><div class="pills"><span class="pill">S1 Pendidikan Biologi</span><span class="pill">Belajar berbasis kasus</span><span class="pill">HOTS · C4–C6</span><span class="pill">Belajar mandiri & kelompok</span></div><div class="actions"><button class="btn" onclick="go('course')">Mulai pembelajaran →</button><button class="btn alt" onclick="go('resources')">Jelajahi sumber ilmiah</button></div></div>
+<div class="greenbox"><b>Petunjuk belajar:</b> Mulailah dari capaian pembelajaran, pelajari modul secara berurutan, buka video atau artikel pendukung, kerjakan LKPD, lalu selesaikan evaluasi HOTS. Istilah ilmiah penting sudah diberi penjelasan sederhana di dalam materi.</div><div class="sectionhead"><h2>Jalur pembelajaran</h2><p>Empat modul inti yang terhubung dari mekanisme hingga pengambilan keputusan.</p></div>
+<div class="grid three">
+<div class="card"><div class="iconbox">🧬</div><h3>01 · CRISPR-Cas9</h3><p>Komponen, pengenalan target, PAM, pemotongan DNA dan penyuntingan genom.</p><button class="btn alt" onclick="go('genome')">Buka modul</button></div>
+<div class="card"><div class="iconbox">🩺</div><h3>02 · Aplikasi kesehatan</h3><p>Studi kasus anemia sel sabit, talasemia-β, HIV, dan ATTR amyloidosis.</p><button class="btn alt" onclick="go('health')">Buka modul</button></div>
+<div class="card"><div class="iconbox">🐑</div><h3>03 · Kloning SCNT</h3><p>Prinsip transfer inti, kisah Dolly, efisiensi dan interpretasi data.</p><button class="btn alt" onclick="go('cloning')">Buka modul</button></div>
+<div class="card"><div class="iconbox">⚖️</div><h3>04 · Etika & tata kelola</h3><p>Keselamatan, kesejahteraan hewan, keadilan akses dan pengawasan.</p><button class="btn alt" onclick="go('ethics')">Buka modul</button></div>
+<div class="card"><div class="iconbox">🔬</div><h3>Aktivitas ilmiah</h3><p>Analisis artikel, diskusi kasus, dan rancangan rekomendasi berbasis bukti.</p><button class="btn alt" onclick="go('worksheet')">Mulai LKPD</button></div>
+<div class="card"><div class="iconbox">🧠</div><h3>Asesmen HOTS</h3><p>Soal analisis, evaluasi, dan kreasi disertai umpan balik otomatis.</p><button class="btn alt" onclick="go('quiz')">Kerjakan soal</button></div>
+</div>
+<div class="callout"><b>Pertanyaan pemantik:</b> Jika kita mampu mengubah gen atau menghasilkan hewan klonal, apakah setiap hal yang secara teknis dapat dilakukan otomatis layak dilakukan? Gunakan data ilmiah untuk membangun argumen.</div>
+</section>
+
+<section id="course" class="page">
+<div class="sectionhead"><h2>Capaian pembelajaran & perangkat perkuliahan</h2><p>Perangkat pembelajaran pengantar untuk mahasiswa S1 Pendidikan Biologi.</p></div>
+<div class="grid">
+<div class="card"><span class="tag">Identitas</span><h3>Bioteknologi Modern</h3><p><b>Jenjang:</b> S1 Pendidikan Biologi<br><b>Pokok bahasan:</b> Aplikasi genome editing untuk kesehatan dan kloning hewan<br><b>Alokasi:</b> 3 pertemuan (dapat disesuaikan RPS)<br><b>Moda:</b> tatap muka / blended learning</p></div>
+<div class="card"><span class="tag">Prasyarat</span><h3>Pengetahuan awal</h3><p>Mahasiswa telah mengenal sel, inti sel, kromosom, DNA, gen, pewarisan sifat, dan pembelahan sel. Istilah baru dijelaskan dalam glosarium dan contoh sederhana.</p></div>
+</div>
+<div class="sectionhead"><h2>Capaian pembelajaran mata kuliah (CPMK)</h2></div>
+<div class="card"><ol><li>Mahasiswa mampu menjelaskan pengertian genome editing dan kloning hewan dengan bahasa ilmiah yang benar.</li><li>Mahasiswa mampu menguraikan komponen utama dan tahapan sederhana kerja CRISPR-Cas9.</li><li>Mahasiswa mampu menjelaskan tahapan dasar kloning hewan melalui SCNT dan mengambil pelajaran dari kasus Dolly.</li><li>Mahasiswa mampu membandingkan tujuan, proses, manfaat, dan keterbatasan genome editing dengan kloning hewan.</li><li>Mahasiswa mampu menganalisis contoh penerapan serta menyampaikan pendapat tentang isu etika berdasarkan informasi yang dapat dipercaya.</li></ol></div>
+<div class="sectionhead"><h2>Rencana pembelajaran semester (ringkas)</h2></div>
+<table><thead><tr><th>Pertemuan</th><th>Fokus & aktivitas</th><th>Pengalaman belajar</th><th>Asesmen</th></tr></thead><tbody>
+<tr><td>1</td><td>CRISPR-Cas9 dan aplikasi kesehatan</td><td>Mengamati video/diagram CRISPR; mengidentifikasi fungsi komponen; diskusi contoh aplikasi</td><td>Kuis diagnostik, peta konsep, analisis artikel</td></tr>
+<tr><td>2</td><td>SCNT, Dolly, dan perbandingan teknologi</td><td>Menyusun urutan gambar proses SCNT; membaca ringkasan kisah Dolly; diskusi manfaat dan keterbatasan</td><td>Lembar analisis data dan argumentasi</td></tr>
+<tr><td>3</td><td>Etika, tata kelola, dan komunikasi sains</td><td>Diskusi kasus sederhana; membuat poster edukasi; presentasi kelompok</td><td>Produk proyek, presentasi, tes HOTS</td></tr>
+</tbody></table>
+<div class="sectionhead"><h2>Strategi dan media pembelajaran</h2></div>
+<div class="grid three"><div class="card"><h3>Model</h3><p>Problem-based learning sederhana, diskusi kelompok, demonstrasi melalui video/diagram, dan proyek poster.</p></div><div class="card"><h3>Metode</h3><p>Mengamati, membaca materi, menjawab pertanyaan pemantik, berdiskusi, dan mempresentasikan hasil.</p></div><div class="card"><h3>Media</h3><p>Gambar/diagram, video edukasi, bacaan ringkas, LKPD, kuis interaktif, dan LMS.</p></div></div>
+</section>
+
+<section id="genome" class="page">
+<div class="sectionhead"><h2>Modul 1 · Mengenal genome editing dan CRISPR-Cas9</h2><p>Memahami gagasan dasar mengubah bagian tertentu dari DNA.</p></div>
+<div class="card"><h3>1.1 Konsep dasar</h3><p><b>Genome editing</b> atau penyuntingan genom adalah teknologi untuk mengubah bagian tertentu dari DNA. Salah satu teknologi yang banyak dikenal adalah <b>CRISPR-Cas9</b>. Sistem ini dikembangkan dari mekanisme pertahanan alami bakteri. Secara sederhana, RNA pemandu membantu mengarahkan protein Cas9 ke bagian DNA yang menjadi sasaran.</p><div class="greenbox"><b>Komponen utama yang perlu dikenal:</b><ul><li><b>RNA pemandu:</b> membantu menunjukkan bagian DNA yang akan dituju.</li><li><b>Protein Cas9:</b> berfungsi seperti gunting molekuler yang memotong DNA.</li><li><b>DNA target:</b> bagian DNA yang ingin diubah.</li><li><b>PAM:</b> tanda pendek di dekat target yang membantu Cas9 mengenali lokasi pemotongan.</li></ul></div></div>
+<div class="card"><h3>1.2 Bagaimana CRISPR-Cas9 bekerja?</h3><ol><li>Peneliti menentukan bagian DNA yang ingin diubah.</li><li>RNA pemandu dirancang agar sesuai dengan bagian DNA tersebut.</li><li>RNA pemandu membawa Cas9 menuju DNA target.</li><li>Cas9 memotong DNA pada lokasi yang dituju.</li><li>Sel memperbaiki DNA yang terpotong. Pada proses ini, urutan DNA dapat berubah sesuai mekanisme perbaikan sel.</li></ol><div class="callout"><b>Ingat:</b> CRISPR-Cas9 bukan tombol ajaib yang selalu mengganti gen rusak menjadi gen normal. Hasilnya bergantung pada bagian DNA yang ditargetkan dan cara sel memperbaiki DNA tersebut.</div></div>
+<div class="card"><h3>1.3 Mengenal sumber ilmiah</h3><p>Penelitian Jinek dan kolega (2012) menjadi salah satu penelitian penting yang menunjukkan bahwa sistem RNA dan Cas9 dapat diarahkan untuk memotong DNA pada bagian tertentu. Mahasiswa tidak perlu menghafal rincian eksperimen, tetapi perlu memahami gagasan utama dan manfaat temuannya.</p><p><a href="https://doi.org/10.1126/science.1225829" target="_blank" rel="noopener">Baca artikel Jinek et al. (2012) · Science ↗</a></p></div>
+<div class="sectionhead"><h2>Kamus mini bioteknologi</h2><p>Istilah penting yang akan sering dijumpai.</p></div>
+<div class="grid three">
+<div class="card"><h3>Gen</h3><p>Bagian DNA yang membawa informasi untuk menghasilkan produk fungsional, misalnya protein atau RNA.</p></div>
+<div class="card"><h3>Genom</h3><p>Keseluruhan materi genetik yang dimiliki suatu organisme.</p></div>
+<div class="card"><h3>RNA pemandu</h3><p>RNA yang membantu mengarahkan Cas9 ke bagian DNA sasaran.</p></div>
+<div class="card"><h3>Mutasi</h3><p>Perubahan pada urutan materi genetik.</p></div>
+<div class="card"><h3>Klon</h3><p>Sel atau organisme yang memiliki materi genetik sangat mirip/identik dengan sumber asalnya pada bagian genom tertentu.</p></div>
+<div class="card"><h3>Sel somatik</h3><p>Sel tubuh selain sel reproduksi, misalnya sel kulit atau sel kelenjar susu.</p></div>
+</div>
+<div class="sectionhead"><h2>Cek pemahaman konseptual</h2></div>
+<details><summary>Mengapa PAM penting?</summary><p>PAM merupakan motif DNA yang harus berada di dekat target agar Cas9 tertentu dapat mengenali dan berikatan secara produktif. Kecocokan RNA pemandu saja belum cukup.</p></details>
+<details><summary>Apa fungsi domain HNH dan RuvC-like?</summary><p>Keduanya memotong untai DNA yang berbeda sehingga terbentuk patahan untai ganda pada lokasi target.</p></details>
+<details><summary>Mengapa hasil penyuntingan perlu diverifikasi?</summary><p>Karena hasil perbaikan dapat bervariasi dan dapat muncul perubahan tak diinginkan, termasuk perubahan di luar target (off-target).</p></details>
+<button class="btn" onclick="go('health')">Lanjut ke aplikasi kesehatan →</button>
+</section>
+
+<section id="health" class="page">
+<div class="sectionhead"><h2>Modul 2 · Contoh pemanfaatan genome editing dalam kesehatan</h2><p>Mengenal contoh penggunaan teknologi penyuntingan genom untuk membantu penelitian dan penanganan penyakit.</p></div>
+<div class="card"><h3>2.1 Anemia sel sabit dan talasemia-β</h3><p>Salah satu contoh yang diteliti adalah penggunaan CRISPR-Cas9 untuk membantu meningkatkan produksi hemoglobin fetal (HbF), yaitu jenis hemoglobin yang banyak ditemukan saat manusia masih dalam kandungan. Pada pendekatan yang diteliti, bagian pengatur gen <i>BCL11A</i> diubah agar produksi HbF meningkat. HbF dapat membantu mengurangi dampak kelainan hemoglobin pada penyakit sel sabit dan talasemia tertentu.</p><div class="greenbox"><b>Gagasan sederhananya:</b><br>Pengaturan BCL11A diubah → produksi HbF meningkat → HbF membantu mengurangi gangguan yang terjadi pada sel darah merah pada penyakit tertentu.</div><p><a href="https://www.nejm.org/doi/full/10.1056/NEJMoa2031054" target="_blank" rel="noopener">Frangoul et al. (2021), NEJM ↗</a></p></div>
+<div class="grid">
+<div class="card"><h3>2.2 Status regulasi CASGEVY</h3><p>FDA menyetujui CASGEVY pada 8 Desember 2023 untuk pasien tertentu dengan anemia sel sabit. Indikasi dan rentang usia dapat diperbarui melalui keputusan regulator; periksa label resmi terkini sebelum mengutipnya.</p><a href="https://www.fda.gov/vaccines-blood-biologics/casgevy" target="_blank" rel="noopener">Informasi resmi FDA ↗</a></div>
+<div class="card"><h3>2.3 Contoh lain yang sedang diteliti</h3><p>Genome editing juga diteliti untuk membantu memahami atau menangani penyakit seperti HIV dan ATTR amyloidosis. Contoh-contoh ini perlu dipahami sebagai bidang penelitian yang memiliki tingkat perkembangan berbeda, bukan berarti semuanya sudah menjadi terapi rutin.</p><a href="https://www.who.int/publications/i/item/9789240030381" target="_blank" rel="noopener">WHO: Human genome editing recommendations ↗</a></div>
+</div>
+<div class="callout"><b>Literasi sains:</b> Istilah “diterapkan pada manusia” tidak selalu berarti terapi tersebut telah menjadi standar klinis atau disetujui untuk semua pasien. Selalu periksa fase penelitian, luaran, ukuran sampel, risiko, dan status regulator.</div>
+<div class="sectionhead"><h2>Analisis kasus singkat</h2></div>
+<div class="card"><p>Seorang mahasiswa menyatakan: “Terapi CRISPR untuk talasemia memperbaiki gen HBB yang bermutasi sehingga hemoglobin kembali normal.”</p><p><b>Tugas:</b> Evaluasi pernyataan tersebut berdasarkan mekanisme BCL11A–HbF. Tuliskan bagian yang tidak tepat dan perbaiki dengan penjelasan mekanistik.</p><textarea id="caseanswer" placeholder="Tulis jawaban analitis Anda di sini..."></textarea><button class="btn alt" onclick="saveText('caseanswer','caseSaved')">Simpan jawaban lokal</button><span id="caseSaved" class="muted"></span>
+</div>
+<button class="btn" onclick="go('cloning')">Lanjut ke kloning SCNT →</button>
+</section>
+
+<section id="cloning" class="page">
+<div class="sectionhead"><h2>Modul 3 · Mengenal kloning hewan dan domba Dolly</h2><p>Memahami proses dasar menghasilkan individu yang memiliki kemiripan genetik dengan donor inti sel.</p></div>
+<div class="card"><h3>3.1 Bagaimana proses kloning SCNT dilakukan?</h3><ol><li>Sel telur (oosit) disiapkan, kemudian intinya diambil.</li><li>Inti dari sel tubuh hewan donor dimasukkan ke dalam sel telur tersebut.</li><li>Sel hasil rekonstruksi diberi rangsangan agar mulai membelah.</li><li>Embrio yang berkembang dipindahkan ke rahim induk pengganti.</li><li>Jika berkembang dengan baik, dapat lahir hewan yang materi genetik inti selnya sangat mirip dengan donor inti.</li></ol></div>
+<div class="card"><h3>3.2 Studi kasus Dolly</h3><p>Pada tahun 1996, domba Dolly lahir melalui teknik transfer inti sel somatik (SCNT) dan hasil penelitiannya dipublikasikan oleh Wilmut dan kolega pada 1997. Inti sel yang digunakan berasal dari sel kelenjar susu domba dewasa. Peristiwa ini menunjukkan bahwa inti sel tubuh yang telah terspesialisasi masih menyimpan informasi genetik untuk membentuk individu baru jika dapat diprogram ulang dalam lingkungan sel telur yang sesuai.</p><p><a href="https://www.nature.com/articles/385810a0" target="_blank" rel="noopener">Wilmut et al. (1997), Nature ↗</a></p><div class="callout"><b>Interpretasi:</b> Kloning bukan berarti seluruh aspek biologis individu identik. Lingkungan, epigenetik, DNA mitokondria, dan proses perkembangan dapat menghasilkan perbedaan fenotipe.</div></div>
+<div class="sectionhead"><h2>3.3 Membaca data efisiensi SCNT</h2></div>
+<div class="grid three"><div class="card"><div class="stat">277</div><p>pasangan sel terfusi pada jalur sel kelenjar susu</p></div><div class="card"><div class="stat">1</div><p>anak domba hidup yang dihasilkan pada jalur tersebut</p></div><div class="card"><div class="stat">3,4%</div><p>kelahiran hidup dari 29 embrio yang ditransfer (1 anak domba)</p></div></div>
+<div class="card"><div class="stat">62%</div><p>kehilangan fetus yang dilaporkan secara keseluruhan dalam penelitian</p></div><p class="muted">Angka-angka ini menunjukkan bahwa proses kloning tidak mudah berhasil. Hanya sebagian kecil tahapan awal yang berlanjut hingga kelahiran. Persentase harus dibaca sesuai tahap yang menjadi pembaginya; 3,4% pada contoh ini adalah satu kelahiran hidup dari 29 embrio yang ditransfer.</p>
+<div class="card"><h3>3.4 Pertanyaan analisis data</h3><p>Jika suatu prosedur menghasilkan satu kelahiran hidup dari ratusan rekonstruksi, apakah keberhasilan tersebut cukup untuk menyimpulkan bahwa teknologi telah aman dan efisien? Bedakan keberhasilan pembuktian konsep dari kelayakan penerapan luas.</p></div>
+<button class="btn" onclick="go('ethics')">Lanjut ke etika dan tata kelola →</button>
+</section>
+
+<section id="ethics" class="page">
+<div class="sectionhead"><h2>Modul 4 · Manfaat, keterbatasan, dan etika bioteknologi</h2><p>Teknologi biologi dapat memberi manfaat, tetapi penggunaannya harus mempertimbangkan keselamatan dan tanggung jawab.</p></div>
+<table><thead><tr><th>Dimensi</th><th>Genome editing</th><th>Kloning SCNT</th></tr></thead><tbody>
+<tr><td>Objek manipulasi</td><td>Urutan DNA pada lokus tertentu</td><td>Inti sel somatik dipindahkan ke oosit</td></tr>
+<tr><td>Hasil utama</td><td>Sel/jaringan/organisme dengan perubahan genom terarah</td><td>Individu baru dengan genom inti yang sangat mirip donor</td></tr>
+<tr><td>Potensi manfaat</td><td>Riset fungsi gen, terapi penyakit tertentu, pertanian</td><td>Riset perkembangan, reproduksi hewan tertentu, konservasi terbatas</td></tr>
+<tr><td>Tantangan</td><td>Off-target, mosaikisme, efek jangka panjang, akses dan keadilan</td><td>Efisiensi rendah, kehilangan embrio/fetus, kesehatan dan kesejahteraan hewan</td></tr>
+<tr><td>Isu tata kelola</td><td>Perbedaan somatik dan germinal/heritable editing</td><td>Pengawasan etik hewan, tujuan, proporsionalitas dan kesejahteraan</td></tr>
+</tbody></table>
+<div class="card"><h3>Pertanyaan etika yang perlu dipikirkan</h3><ul><li>Apakah teknologi tersebut aman bagi manusia atau hewan?</li><li>Apakah manfaatnya lebih besar daripada risiko yang mungkin terjadi?</li><li>Bagaimana cara menjaga kesejahteraan hewan dalam penelitian kloning?</li><li>Apakah teknologi hanya dapat dinikmati kelompok masyarakat tertentu?</li><li>Siapa yang bertanggung jawab mengawasi penggunaannya?</li></ul><a href="https://www.who.int/publications/i/item/9789240030381" target="_blank" rel="noopener">Baca rekomendasi WHO (2021) ↗</a></div>
+<div class="callout"><b>Prinsip penting:</b> Penyuntingan somatik yang tidak diwariskan berbeda secara etik dan biologis dari penyuntingan germinal yang berpotensi diwariskan. Jangan menyamakan keduanya.</div>
+<div class="card"><h3>Debat kelas: “Apakah kloning hewan untuk konservasi layak dikembangkan?”</h3><p>Kelompok pro dan kontra wajib menggunakan minimal dua sumber ilmiah, mengakui keterbatasan bukti, dan menyampaikan rekomendasi dengan syarat pengawasan yang jelas.</p></div>
+<button class="btn" onclick="go('resources')">Buka perpustakaan sumber →</button>
+</section>
+
+<section id="resources" class="page">
+<div class="sectionhead"><h2>Perpustakaan sumber belajar</h2><p>Artikel primer, pedoman tata kelola, regulator, dan pencarian video pendukung.</p></div>
+<div class="linklist">
+<div class="resource"><span class="emoji">📄</span><div><b>Jinek et al. (2012) · CRISPR-Cas9</b><small>Science · artikel primer · mekanisme RNA pemandu dan Cas9</small></div><a href="https://doi.org/10.1126/science.1225829" target="_blank">Buka ↗</a></div>
+<div class="resource"><span class="emoji">📄</span><div><b>Doudna & Charpentier (2014) · Genome engineering</b><small>Science · ulasan perkembangan CRISPR-Cas9</small></div><a href="https://doi.org/10.1126/science.1258096" target="_blank">Buka ↗</a></div>
+<div class="resource"><span class="emoji">🩸</span><div><b>Frangoul et al. (2021) · Sickle cell disease & β-thalassemia</b><small>New England Journal of Medicine · studi klinis awal</small></div><a href="https://doi.org/10.1056/NEJMoa2031054" target="_blank">Buka ↗</a></div>
+<div class="resource"><span class="emoji">🐑</span><div><b>Wilmut et al. (1997) · Dolly</b><small>Nature · kelahiran mamalia dari sel somatik dewasa</small></div><a href="https://doi.org/10.1038/385810a0" target="_blank">Buka ↗</a></div>
+<div class="resource"><span class="emoji">🌐</span><div><b>WHO (2021) · Human genome editing: recommendations</b><small>Etika, tata kelola, registri, pendidikan dan pelibatan publik</small></div><a href="https://www.who.int/publications/i/item/9789240030381" target="_blank">Buka ↗</a></div>
+<div class="resource"><span class="emoji">🏛️</span><div><b>FDA · CASGEVY</b><small>Informasi regulator dan label produk yang dapat diperbarui</small></div><a href="https://www.fda.gov/vaccines-blood-biologics/casgevy" target="_blank">Buka ↗</a></div>
+<div class="resource"><span class="emoji">▶️</span><div><b>Video pembelajaran: CRISPR-Cas9</b><small>Pencarian video YouTube; pilih kanal universitas, jurnal, atau lembaga sains tepercaya</small></div><a href="https://www.youtube.com/results?search_query=CRISPR+Cas9+mechanism+university+lecture" target="_blank">Cari video ↗</a></div>
+<div class="resource"><span class="emoji">▶️</span><div><b>Video pembelajaran: Dolly dan SCNT</b><small>Pencarian video tentang somatic cell nuclear transfer dan Dolly</small></div><a href="https://www.youtube.com/results?search_query=Dolly+sheep+somatic+cell+nuclear+transfer+explained" target="_blank">Cari video ↗</a></div>
+</div>
+<div class="sectionhead"><h2>Akses cepat melalui QR code</h2><p>Pindai menggunakan kamera ponsel. QR memerlukan koneksi internet untuk membuka sumber.</p></div>
+<div class="qrgrid" id="qrs"></div>
+</section>
+
+<section id="worksheet" class="page">
+<div class="sectionhead"><h2>LKPD · Investigasi dan proyek mini</h2><p>Aktivitas mahasiswa berbasis bukti dengan produk komunikasi sains.</p></div>
+<div class="card"><span class="tag">Aktivitas 1 · Analisis artikel</span><h3>Menguji klaim ilmiah CRISPR-Cas9</h3><p>Baca Jinek et al. (2012) dan Frangoul et al. (2021). Buat matriks klaim–bukti–penalaran.</p><ol><li>Identifikasi klaim utama masing-masing artikel.</li><li>Temukan bukti metode/hasil yang mendukung klaim.</li><li>Jelaskan batas generalisasi temuan.</li><li>Susun satu pertanyaan kritis untuk penulis.</li></ol><textarea id="lkpd1" placeholder="Tuliskan hasil analisis artikel..."></textarea></div>
+<div class="card"><span class="tag">Aktivitas 2 · Interpretasi data</span><h3>Apakah Dolly membuktikan kloning telah efisien?</h3><p>Gunakan data alur SCNT dalam naskah dan artikel Wilmut et al. (1997). Buat diagram funnel dari jumlah oosit hingga kelahiran hidup. Cantumkan penyebut pada setiap persentase, lalu jelaskan konsekuensi ilmiah dan etikanya.</p><textarea id="lkpd2" placeholder="Tuliskan interpretasi dan kesimpulan berbasis data..."></textarea></div>
+<div class="card"><span class="tag">Aktivitas 3 · Proyek produk</span><h3>Rancang infografik literasi bioteknologi</h3><p>Buat infografik untuk mahasiswa tahun pertama atau masyarakat umum dengan tema “Genome editing bukan kloning”. Infografik wajib memuat:</p><ul><li>Perbedaan tujuan, mekanisme, objek, dan hasil CRISPR-Cas9 vs SCNT.</li><li>Satu contoh aplikasi kesehatan dan satu contoh kloning hewan.</li><li>Minimal dua risiko/keterbatasan yang didukung sumber.</li><li>Satu pesan etik yang tidak menyesatkan.</li><li>Daftar pustaka dan QR/link sumber primer.</li></ul><p><b>Produk akhir:</b> infografik A3/digital + presentasi 5 menit + refleksi individu.</p><textarea id="lkpd3" placeholder="Tuliskan rancangan pesan utama, audiens, dan pembagian tugas..."></textarea></div>
+<button class="btn" onclick="saveAll()">Simpan seluruh jawaban di perangkat ini</button> <span id="saveStatus" class="muted"></span>
+</section>
+
+<section id="quiz" class="page">
+<div class="sectionhead"><h2>Evaluasi HOTS · C4–C6</h2><p>Soal disajikan melalui situasi sederhana yang menuntut mahasiswa menganalisis informasi, menilai suatu pernyataan, dan merancang solusi. Pilih jawaban paling tepat dan baca umpan baliknya.</p></div>
+<div id="quizarea"></div><button class="btn" onclick="gradeQuiz()">Periksa jawaban</button> <button class="btn alt" onclick="resetQuiz()">Ulangi kuis</button><div id="quizresult" class="card" style="margin-top:16px;display:none"></div>
+<div class="sectionhead"><h2>Soal uraian HOTS</h2><p>Jawab dengan argumen, bukti, dan penalaran yang runtut.</p></div>
+<div class="question"><h3>1. (C4–Analisis) Seorang mahasiswa menyatakan bahwa CRISPR-Cas9 dan SCNT sama-sama menghasilkan individu klonal karena keduanya memanipulasi DNA. Analisis kekeliruan konsep dalam pernyataan tersebut menggunakan minimal tiga aspek pembeda.</h3><textarea id="essay1" placeholder="Jawaban Anda..."></textarea></div>
+<div class="question"><h3>2. (C5–Evaluasi) Sebuah rumah sakit mengusulkan penggunaan terapi penyuntingan genom untuk penyakit monogenik. Evaluasilah bukti yang harus tersedia sebelum terapi diterapkan luas, meliputi efektivitas, keamanan, tindak lanjut, persetujuan pasien, dan keadilan akses.</h3><textarea id="essay2" placeholder="Jawaban Anda..."></textarea></div>
+<div class="question"><h3>3. (C6–Kreasi) Rancang kerangka rekomendasi kebijakan kampus untuk pembelajaran dan demonstrasi bioteknologi modern yang aman dan etis. Sertakan tujuan, prosedur pengawasan, batas kegiatan, dan strategi literasi publik.</h3><textarea id="essay3" placeholder="Jawaban Anda..."></textarea></div>
+<button class="btn alt" onclick="saveEssays()">Simpan jawaban uraian</button><span id="essaySaved" class="muted"></span>
+</section>
+
+<section id="rubric" class="page">
+<div class="sectionhead"><h2>Rubrik penilaian</h2><p>Gunakan rubrik analitik agar penilaian transparan dan konsisten.</p></div>
+<table class="rubric"><thead><tr><th>Aspek</th><th>4 · Sangat baik</th><th>3 · Baik</th><th>2 · Berkembang</th><th>1 · Perlu bimbingan</th></tr></thead><tbody>
+<tr><td>Akurasi konsep</td><td>Semua konsep tepat dan hubungan mekanistik jelas.</td><td>Mayoritas tepat; ada kekurangan kecil.</td><td>Beberapa miskonsepsi mendasar.</td><td>Konsep inti keliru/tidak dijelaskan.</td></tr>
+<tr><td>Analisis bukti</td><td>Menggunakan data/sumber primer dan menilai keterbatasan.</td><td>Menggunakan bukti relevan tetapi evaluasi terbatas.</td><td>Bukti kurang relevan atau hanya deskriptif.</td><td>Opini tanpa bukti.</td></tr>
+<tr><td>Penalaran kritis</td><td>Argumen logis, mempertimbangkan alternatif dan kontraargumen.</td><td>Argumen logis namun kontraargumen terbatas.</td><td>Hubungan bukti dan simpulan lemah.</td><td>Simpulan tidak didukung alasan.</td></tr>
+<tr><td>Etika dan tanggung jawab</td><td>Menimbang keselamatan, keadilan, persetujuan, dan tata kelola.</td><td>Membahas beberapa aspek etika.</td><td>Etika disebut tanpa analisis.</td><td>Mengabaikan implikasi etik.</td></tr>
+<tr><td>Komunikasi ilmiah</td><td>Jelas, akurat, terstruktur, sitasi tertib.</td><td>Jelas dengan sedikit kekurangan.</td><td>Kurang runtut atau sitasi terbatas.</td><td>Sulit dipahami dan tanpa sumber.</td></tr>
+</tbody></table>
+<div class="card"><h3>Konversi skor</h3><p>Skor akhir = (jumlah skor per aspek ÷ skor maksimal) × 100.</p><p><b>Bobot yang disarankan:</b> kuis HOTS 20%; analisis artikel/LKPD 25%; proyek infografik 30%; presentasi dan argumentasi 15%; refleksi individu 10%.</p><p class="muted">Bobot dapat disesuaikan dengan kebijakan program studi dan RPS resmi.</p></div>
+<div class="sectionhead"><h2>Kunci jawaban kuis pilihan ganda</h2><div id="answerkey"></div></div>
+</section>
+<div class="footer">BioGen Lab · Bahan ajar digital Bioteknologi Modern · Disusun untuk pembelajaran S1 Pendidikan Biologi<br>Gunakan sumber primer dan pedoman regulator terbaru saat mengembangkan materi lebih lanjut.</div>
+</main></div>
+<script>
+const pages=['home','course','genome','health','cloning','ethics','resources','worksheet','quiz','rubric'];
+let visited=new Set(['home']);
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===id));visited.add(id);document.getElementById('progressbar').style.width=(visited.size/pages.length*100)+'%';document.getElementById('progresslabel').textContent=visited.size+' dari '+pages.length+' bagian dibuka';window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+const qs=[
+{q:'Dalam rancangan CRISPR-Cas9, RNA pemandu cocok dengan sekuens target tetapi PAM yang sesuai tidak ditemukan di dekatnya. Prediksi paling tepat adalah ...',o:['Cas9 tetap memotong karena kecocokan RNA sudah cukup','Pengenalan dan pemotongan target oleh Cas9 tersebut tidak berlangsung efisien/terarah sebagaimana dirancang','DNA otomatis diperbaiki melalui HDR','PAM akan dibentuk oleh RNA pemandu'],a:1,e:'PAM merupakan syarat pengenalan target oleh Cas9 tertentu. Kecocokan RNA pemandu saja tidak cukup.'},
+{q:'Peneliti ingin meningkatkan HbF pada pasien talasemia-β melalui pendekatan yang dibahas Frangoul et al. Target yang paling sesuai adalah ...',o:['Menghapus seluruh gen HBB','Mengganggu enhancer eritroid BCL11A agar represi γ-globin berkurang','Memindahkan inti sel pasien ke oosit','Mengubah DNA mitokondria eritrosit'],a:1,e:'Strategi yang dilaporkan menarget enhancer eritroid BCL11A, sehingga ekspresi HbF meningkat; bukan memperbaiki mutasi HBB secara langsung.'},
+{q:'Satu kelahiran Dolly dari ratusan rekonstruksi SCNT paling kuat mendukung kesimpulan bahwa ...',o:['SCNT telah efisien untuk produksi massal','Semua klon pasti sehat dan identik fenotip','Inti sel somatik dewasa dapat mendukung perkembangan individu setelah pemrograman ulang, tetapi efisiensi menjadi keterbatasan','Oosit tidak berperan dalam perkembangan embrio'],a:2,e:'Dolly merupakan bukti penting potensi pemrograman ulang inti somatik, bukan bukti bahwa SCNT efisien atau bebas risiko.'},
+{q:'Pernyataan yang paling akurat untuk membedakan genome editing dari SCNT adalah ...',o:['Keduanya selalu menghasilkan individu baru','Genome editing mengubah sekuens pada target tertentu, sedangkan SCNT memindahkan inti sel somatik ke oosit yang dienukleasi','SCNT hanya mengubah satu basa DNA','Genome editing selalu diwariskan kepada keturunan'],a:1,e:'Objek dan hasil kedua teknologi berbeda: penyuntingan lokus DNA versus pemindahan inti untuk menghasilkan individu.'},
+{q:'Sebuah berita menyebut terapi CRISPR telah “menyembuhkan semua penyakit genetik”. Evaluasi akademik paling tepat adalah ...',o:['Menerima karena CRISPR merupakan teknologi mutakhir','Menolak semua terapi gen karena pasti berbahaya','Memeriksa indikasi, desain studi, ukuran sampel, luaran, efek samping, tindak lanjut dan persetujuan regulator','Mengutip judul berita sebagai bukti'],a:2,e:'Klaim harus dievaluasi melalui hierarki bukti, batas indikasi, keamanan, dan status regulator.'},
+{q:'Komite etik menilai proposal kloning hewan dengan tingkat kehilangan embrio/fetus yang tinggi. Keputusan yang paling bertanggung jawab adalah ...',o:['Menyetujui tanpa syarat karena tujuan ilmiah penting','Mengabaikan kesejahteraan hewan jika ada hasil publikasi','Meminta justifikasi ilmiah, alternatif metode, pengurangan jumlah hewan, pemantauan kesejahteraan dan kriteria penghentian','Melarang semua penelitian hewan tanpa telaah'],a:2,e:'Penilaian etik perlu proporsional, berbasis bukti, menerapkan prinsip penggantian, pengurangan dan penyempurnaan, serta pengawasan.'},
+{q:'Anda diminta membuat materi edukasi publik tentang CRISPR dan kloning. Produk yang paling memenuhi literasi sains adalah ...',o:['Poster yang hanya menonjolkan manfaat','Video dramatis tanpa rujukan','Infografik yang membedakan mekanisme, menyajikan contoh dan keterbatasan, mencantumkan sumber primer serta status bukti','Konten yang menyatakan semua risiko sudah teratasi'],a:2,e:'Komunikasi sains bertanggung jawab menyajikan manfaat, keterbatasan, sumber, dan ketidakpastian secara seimbang.'}
+];
+function renderQuiz(){let root=document.getElementById('quizarea');root.innerHTML='';qs.forEach((q,i)=>{let d=document.createElement('div');d.className='question';d.innerHTML=`<h3>${i+1}. ${q.q}</h3>`+q.o.map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}">${String.fromCharCode(65+j)}. ${o}</label>`).join('')+`<div class="feedback" id="fb${i}"></div>`;root.appendChild(d)});document.getElementById('answerkey').innerHTML='<ol>'+qs.map((q,i)=>`<li>${String.fromCharCode(65+q.a)} — ${q.e}</li>`).join('')+'</ol>';}
+function gradeQuiz(){let score=0,answered=0;qs.forEach((q,i)=>{let el=document.querySelector(`input[name="q${i}"]:checked`),fb=document.getElementById('fb'+i);fb.className='feedback show '+(el&&+el.value===q.a?'correct':'wrong');if(el){answered++;if(+el.value===q.a)score++;}fb.innerHTML=(el&&+el.value===q.a?'✓ Tepat. ':'✗ Belum tepat. ')+q.e;});let r=document.getElementById('quizresult');r.style.display='block';r.innerHTML=`<h3>Hasil kuis: ${score} / ${qs.length}</h3><p>Terjawab: ${answered}/${qs.length}. Nilai: ${Math.round(score/qs.length*100)}.</p><p>${score>=6?'Sangat baik. Lanjutkan dengan soal uraian dan proyek.':score>=4?'Cukup baik. Tinjau kembali bagian yang belum tepat.':'Pelajari kembali modul dan sumber primer, lalu ulangi kuis.'}</p>`;}
+function resetQuiz(){renderQuiz();document.getElementById('quizresult').style.display='none';}
+function saveText(id,status){localStorage.setItem('biogen_'+id,document.getElementById(id).value);document.getElementById(status).textContent=' · Tersimpan di browser ini.';}
+function saveAll(){['lkpd1','lkpd2','lkpd3'].forEach(id=>localStorage.setItem('biogen_'+id,document.getElementById(id).value));document.getElementById('saveStatus').textContent='Jawaban tersimpan di browser ini.';}
+function saveEssays(){['essay1','essay2','essay3'].forEach(id=>localStorage.setItem('biogen_'+id,document.getElementById(id).value));document.getElementById('essaySaved').textContent=' · Jawaban uraian tersimpan di browser ini.';}
+const resources=[['Jinek et al. 2012','https://doi.org/10.1126/science.1225829'],['Frangoul et al. 2021','https://doi.org/10.1056/NEJMoa2031054'],['Wilmut et al. 1997','https://doi.org/10.1038/385810a0'],['WHO 2021','https://www.who.int/publications/i/item/9789240030381'],['FDA CASGEVY','https://www.fda.gov/vaccines-blood-biologics/casgevy'],['Video CRISPR','https://www.youtube.com/results?search_query=CRISPR+Cas9+mechanism+university+lecture']];
+document.getElementById('qrs').innerHTML=resources.map(([n,u])=>`<div class="qr"><img loading="lazy" alt="QR ${n}" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(u)}"><b>${n}</b><a href="${u}" target="_blank" rel="noopener">Buka tautan ↗</a></div>`).join('');
+renderQuiz();
+</script></body></html>
